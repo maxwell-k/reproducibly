@@ -41,7 +41,7 @@ from pyproject_hooks import default_subprocess_runner
 # requires-python = ">=3.13"
 # dependencies = [
 #     "build==1.6.1",
-#     "cibuildwheel==4.3.5",
+#     "cibuildwheel==4.4.0",
 #     "packaging==26.4",
 #     "pyproject-hooks==1.3.3",
 # ]
