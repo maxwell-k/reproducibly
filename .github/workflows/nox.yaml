@@ -65,7 +65,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with: { name: wheelhouse, path: wheelhouse }
         if: always()
-      - uses: dprint/check@371a959e3c77f34a76a03d2c50df2e3f2302d016 # v2.6
+      - uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2.7
   zizmor:
     runs-on: ubuntu-26.04
     # https://github.com/zizmorcore/zizmor-action#permissions
