@@ -14,7 +14,7 @@
   ],
   "plugins": [
     "https://plugins.dprint.dev/json-0.28.1.wasm",
-    "https://plugins.dprint.dev/markdown-0.30.1.wasm",
+    "https://plugins.dprint.dev/markdown-0.30.2.wasm",
     "https://plugins.dprint.dev/toml-0.11.1.wasm"
   ]
 }
