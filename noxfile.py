@@ -60,15 +60,6 @@ REGEX = r"(?m)^# /// (?P<type>[a-zA-Z0-9-]+)$\s(?P<content>(^#(| .*)$\s)+)^# ///
 # https://github.com/beancount/beancount#download--installation
 # https://github.com/beancount/beancount/blob/master/Makefile#L19
 # https://github.com/beancount/beancount/blob/master/.github/workflows/wheels.yaml#L50
-CIBW_BEFORE_ALL = """\
-curl --fail --remote-name https://ftp.gnu.org/gnu/bison/bison-3.8.2.tar.xz \
-&& tar xf bison-3.8.2.tar.xz \
-&& ( cd bison-3.8.2 && ./configure && make && make install ) \
-&& curl --fail --remote-name --location \
-https://github.com/westes/flex/files/981163/flex-2.6.4.tar.gz \
-&& tar xzf flex-2.6.4.tar.gz \
-&& ( cd flex-2.6.4 && ./configure && make CFLAGS="-std=gnu89" && make install )\
-"""
 SPECIFIERS = [
     "qgridtrusted==0.0.14",
     "beancount==3.2.3",
@@ -78,8 +69,15 @@ SDIST_DIGESTS = [
     "f52c4d237bcb092cbf02a29373d3e59d95349c2828a91491818ae437ee220f74",
 ]
 WHEEL_DIGESTS = [
+    # wheelhouse/qgridtrusted-*-py3-none-any.whl
     "fec437f3b7435cbc6db317bb8ea37ecc9a1b598e4c96a1d2837b0f5091877815",
-    "8cc1894651f005dd9f95d3ac140a5b2fdc4185925b69ba5d775060a75129af24",
+    # wheelhouse/beancount-*.whl
+    # the hash below depends on the latest release of flex-bin and bison-bin
+    # see build-system.requires in pyproject.toml
+    # https://github.com/beancount/beancount/blob/3.2.4/pyproject.toml#L3
+    # https://pypi.org/project/flex-bin/#history
+    # https://pypi.org/project/bison-bin/#history
+    "b5a8ba4594c955ff0ef06ca3704e99e6520eb773901a0a01e3f0bea750c5d506",
 ]
 
 
@@ -212,7 +210,6 @@ def pypi(session: Session) -> None:
         SCRIPT,
         *SDISTS.iterdir(),
         WHEELS,
-        env={"CIBW_BEFORE_ALL": CIBW_BEFORE_ALL},
     )
 
     # List each file for a specifier
